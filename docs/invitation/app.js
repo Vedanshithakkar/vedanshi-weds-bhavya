@@ -1,12 +1,13 @@
 /* Vedanshi & Bhavya — classic invitation */
 const CONFIG = {
   couple: 'Vedanshi & Bhavya',
-  venue: 'Vihan Party Plot',
-  mapUrl: 'https://share.google/gQN76AYlFFuV5BoQN',
+  venue: 'S R Park',
+  mapUrl: 'https://share.google/XgoSsEjFiKBiwTZUL',
+  home: 'At home',   // the address is private: guests ask for it
   // WhatsApp number for RSVPs, country code, no + or spaces (e.g. '919876543210').
   // Empty: WhatsApp lets the guest choose who to send it to.
   rsvpWhatsApp: '',
-  weddingStart: '2027-02-28T19:00:00+05:30',
+  weddingStart: '2027-02-27T19:00:00+05:30',
 };
 
 const $ = (s, el = document) => el.querySelector(s);
@@ -51,7 +52,9 @@ tick(); setInterval(tick, 1000);
 
 /* ---------- Calendar ---------- */
 const utc = iso => new Date(iso).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
-const events = $$('.ev').map(li => ({
+const events = $$('.ev[data-start]').map(li => ({
+  place: li.dataset.place === 'home' ? CONFIG.home : CONFIG.venue,
+  map: li.dataset.place === 'home' ? '' : CONFIG.mapUrl,
   title: li.dataset.title, start: li.dataset.start, end: li.dataset.end,
   details: $('.ev-body p:not(.ev-gu):not(.dress)', li)?.textContent.trim() || '',
   link: $('.cal', li),
@@ -61,16 +64,16 @@ for (const e of events) {
   u.searchParams.set('action', 'TEMPLATE');
   u.searchParams.set('text', e.title);
   u.searchParams.set('dates', `${utc(e.start)}/${utc(e.end)}`);
-  u.searchParams.set('location', CONFIG.venue);
-  u.searchParams.set('details', `${e.details}\n\nDirections: ${CONFIG.mapUrl}`);
+  u.searchParams.set('location', e.place);
+  u.searchParams.set('details', e.details + (e.map ? `\n\nDirections: ${e.map}` : ''));
   e.link.href = u.toString();
 }
 $('#allCal').addEventListener('click', () => {
   const esc = s => s.replace(/[\\,;]/g, m => '\\' + m).replace(/\n/g, '\\n');
   const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Vedanshi & Bhavya//Invitation//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH'];
   events.forEach((e, i) => lines.push('BEGIN:VEVENT', `UID:vb-2027-${i}@vedanshi-weds-bhavya`, `DTSTAMP:${utc(new Date().toISOString())}`,
-    `DTSTART:${utc(e.start)}`, `DTEND:${utc(e.end)}`, `SUMMARY:${esc(e.title)}`, `LOCATION:${esc(CONFIG.venue)}`,
-    `DESCRIPTION:${esc(e.details + '\n\nDirections: ' + CONFIG.mapUrl)}`, 'END:VEVENT'));
+    `DTSTART:${utc(e.start)}`, `DTEND:${utc(e.end)}`, `SUMMARY:${esc(e.title)}`, `LOCATION:${esc(e.place)}`,
+    `DESCRIPTION:${esc(e.details + '\n\nDirections: ' + e.map)}`, 'END:VEVENT'));
   lines.push('END:VCALENDAR');
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([lines.join('\r\n')], { type: 'text/calendar' }));
