@@ -2,7 +2,7 @@
 const PARK = { name: 'S R Park', map: 'https://share.google/XgoSsEjFiKBiwTZUL' };
 const RSVP_WHATSAPP = '';   // country code + number, no + or spaces. Empty: the guest picks the chat.
 const SONG = 'Wm4KBCU7AXs';   // YouTube id: Mangal Rang, official T-Series audio. Empty: only the soft santoor music.
-const SONG_START = 167;        // seconds to skip at the beginning, also when it repeats
+const SONG_START = 172;        // seconds to skip at the beginning, also when it repeats
 const DAY = '2027-02-27T';
 /* sky = light in the sky, 0 dawn to 1 night. Meals have meal: 1. start/end only for fixed times. */
 const STOPS = [
