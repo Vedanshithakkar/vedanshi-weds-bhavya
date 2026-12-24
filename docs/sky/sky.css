@@ -32,7 +32,7 @@ i{font-style:italic}button{font:inherit;color:inherit;cursor:pointer}.gu{font-fa
 .title{transition:opacity 1.2s}.boarding .title{opacity:0}
 @media(min-width:900px){.title h2{font-size:min(7.6vw,120px)}.title h2 i{display:inline;font-size:.62em}}
 .title .date{font-size:20px;font-weight:500}
-.title{display:flex;flex-direction:column;align-items:center}.song{margin-top:auto;width:min(100%,370px);background:#fffdf9;color:var(--ink);text-shadow:none;border-radius:18px;padding:10px 10px 12px;box-shadow:0 30px 70px -20px #0c1c3080}.song iframe,#song{display:block;width:100%;height:auto;aspect-ratio:16/9;border:0;border-radius:10px}.song p{margin-top:9px;font-size:15px;font-weight:500}
+.title{display:flex;flex-direction:column;align-items:center}.song{margin-top:44px;width:300px}.song p{font:italic 400 14px/1.4 var(--d);font-variation-settings:"opsz" 11;color:#b9c6d4;margin-top:12px}.song iframe,#song{display:block;width:300px;height:200px;border:0;border-radius:14px}
 .stop{min-height:142svh;display:grid;place-items:center;padding:0 18px}
 .stop.meal{min-height:88svh}
 .card{width:min(100%,370px);background:#fffdf9e8;border-radius:22px;padding:0 26px 28px;text-align:center;box-shadow:0 30px 70px -20px #0c1c3080}

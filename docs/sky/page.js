@@ -2,6 +2,7 @@
 const PARK = { name: 'S R Park', map: 'https://share.google/XgoSsEjFiKBiwTZUL' };
 const RSVP_WHATSAPP = '';   // country code + number, no + or spaces. Empty: the guest picks the chat.
 const SONG = 'Wm4KBCU7AXs';   // YouTube id: Mangal Rang, official T-Series audio. Empty: only the soft santoor music.
+const SONG_START = 26;         // seconds to skip at the beginning, also when it repeats
 const DAY = '2027-02-27T';
 /* sky = light in the sky, 0 dawn to 1 night. Meals have meal: 1. start/end only for fixed times. */
 const STOPS = [
@@ -202,12 +203,13 @@ const Song = (() => {
   const go = () => { yt.playVideo(); clearTimeout(timer); timer = setTimeout(santoor, 6000); };
   if (SONG) {
     window.onYouTubeIframeAPIReady = () => {
-      yt = new YT.Player('song', { videoId: SONG, host: 'https://www.youtube-nocookie.com', playerVars: { playsinline: 1, rel: 0, origin: location.origin }, events: {
+      yt = new YT.Player('song', { videoId: SONG, host: 'https://www.youtube-nocookie.com', playerVars: { playsinline: 1, rel: 0, start: SONG_START, origin: location.origin }, events: {
         onReady: () => { ready = true; if (want) go(); },
         onError: () => { ready = false; $('#songBox').hidden = true; santoor(); },
         onStateChange: e => {
-          if (e.data === 0 && want) return yt.playVideo();                       // loop
+          if (e.data === 0 && want) { yt.seekTo(SONG_START, true); return yt.playVideo(); }                       // loop
           if (e.data === 1) { want = on = true; clearTimeout(timer); if (Music.playing) Music.stop(); }
+          if ((e.data === 3 || e.data === -1) && on) { clearTimeout(timer); timer = setTimeout(() => { on = false; santoor(); label(); }, 12000); }   // frozen
           if (e.data === 2) { on = false; if (!away) want = false; }
           label();
         } } });
